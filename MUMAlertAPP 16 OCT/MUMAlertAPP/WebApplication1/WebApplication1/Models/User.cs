@@ -1,0 +1,22 @@
+﻿using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text;
+
+namespace WebApplication1.Models
+{
+    public class User
+    {
+        public int UserID { get; set; }
+        public string FirstName { get; set; }
+        public string LastName { get; set; }
+        public string IDNumber { get; set; }
+        public string EmailAddress { get; set; }
+        public string CellphoneNumber { get; set; }
+        public string Password { get; set; }
+        public string Location { get; set; }
+        public int RoleID { get; set; }
+        public bool IsActive { get; set; } = true;
+    }
+}

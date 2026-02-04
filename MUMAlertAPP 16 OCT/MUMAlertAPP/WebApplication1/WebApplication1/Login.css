@@ -1,0 +1,346 @@
+﻿/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #fde2f3, #d0e8ff);
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: scroll;
+    position: relative;
+}
+
+/* Floating Colorful Blobs Around the Container */
+.floating-circle {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(40px);
+    opacity: 0.6;
+    animation: floatBlob 20s ease-in-out infinite alternate;
+    z-index: 0;
+}
+
+/* Specific circles */
+.circle1 {
+    width: 200px;
+    height: 200px;
+    background: #ff80ab;
+    top: 10%;
+    left: 5%;
+    animation-delay: 0s;
+}
+
+.circle2 {
+    width: 250px;
+    height: 250px;
+    background: #82b1ff;
+    bottom: 10%;
+    right: 8%;
+    animation-delay: 2s;
+}
+
+.circle3 {
+    width: 180px;
+    height: 180px;
+    background: #ffb3d9;
+    top: 40%;
+    left: 50%;
+    animation-delay: 4s;
+}
+
+/* Animate blobs */
+@keyframes floatBlob {
+    0% {
+        transform: scale(1) translate(0, 0);
+    }
+
+    100% {
+        transform: scale(1.2) translate(20px, 30px);
+    }
+}
+
+/* Login Wrapper */
+.login-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    width: 100%;
+    position: relative;
+    z-index: 2; /* keep above blobs */
+    padding: 20px;
+}
+
+/* Login Card – NO CHANGE HERE */
+.login-card {
+    background: rgba(255, 255, 255, 0.7);
+    padding: 50px 40px;
+    border-radius: 25px;
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+    animation: popIn 0.8s ease-out;
+    z-index: 3;
+}
+
+    /* Heading */
+    .login-card h2 {
+        margin-bottom: 30px;
+        font-size: 28px;
+        font-weight: bold;
+        color: #ff4081;
+    }
+
+/* Labels and Inputs */
+asp\\:Label {
+    display: block;
+    text-align: left;
+    margin-bottom: 6px;
+    font-size: 14px;
+    color: #444;
+    font-weight: 500;
+}
+
+/* Make textboxes smaller */
+.input-field {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 13px;
+    background-color: rgba(255, 255, 255, 0.95);
+    transition: 0.3s ease;
+}
+
+    .input-field:focus {
+        border-color: #2196f3;
+        box-shadow: 0 0 6px rgba(33, 150, 243, 0.3);
+        outline: none;
+    }
+
+.login-form {
+    text-align: left;
+}
+
+.login-label {
+    display: block;
+    margin: 8px 0 4px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #444;
+}
+
+/* Make button smaller and better spaced */
+.btn {
+    width: auto;
+    padding: 10px 24px;
+    margin-top: 20px;
+    background: linear-gradient(45deg, #e91e63, #2196f3);
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+    .btn:hover {
+        background: linear-gradient(45deg, #d81b60, #1976d2);
+        transform: scale(1.03);
+    }
+
+/* Adjust form layout */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px 20px;
+}
+
+/* Make container fit well on screen */
+.form-container {
+    max-width: 850px;
+    padding: 30px 35px;
+}
+
+/* Required Asterisk Styling */
+.required {
+    color: red;
+    font-weight: bold;
+    margin-left: 2px;
+}
+
+/* Login link styling */
+.login-prompt {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 14px;
+    color: #444;
+}
+
+    .login-prompt a {
+        color: #2196f3;
+        font-weight: bold;
+        text-decoration: none;
+        margin-left: 4px;
+    }
+
+        .login-prompt a:hover {
+            text-decoration: underline;
+        }
+
+
+/* Button */
+.btn {
+    width: 100%;
+    background: linear-gradient(135deg, #ff80ab, #82b1ff);
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+    .btn:hover {
+        transform: scale(1.03);
+        box-shadow: 0 10px 20px rgba(255, 64, 129, 0.3);
+    }
+
+/* Message */
+.message {
+    display: block;
+    margin-top: 16px;
+    font-size: 14px;
+    color: red;
+}
+
+/* Animation */
+@keyframes popIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.95) translateY(15px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.forgot-password {
+    text-align: right;
+    margin-bottom: 15px;
+}
+
+    .forgot-password a {
+        font-size: 13px;
+        color: #2196f3;
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+
+        .forgot-password a:hover {
+            color: #1976d2;
+            text-decoration: underline;
+        }
+
+.signup-prompt {
+    margin-top: 20px;
+    font-size: 14px;
+    color: #444;
+    text-align: center;
+}
+
+    .signup-prompt a {
+        font-weight: bold;
+        color: #e91e63;
+        text-decoration: none;
+        margin-left: 4px;
+    }
+
+        .signup-prompt a:hover {
+            text-decoration: underline;
+            color: #c2185b;
+        }
+
+/* Register Layout */
+.register-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 40px 20px;
+    z-index: 2;
+}
+
+.form-container {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 40px 50px;
+    border-radius: 25px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    max-width: 900px;
+    width: 100%;
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+    /* Heading stays consistent */
+    .form-container h2 {
+        text-align: center;
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 30px;
+        background: linear-gradient(45deg, #e91e63, #2196f3);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+/* Two-column responsive layout */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px 25px;
+}
+
+/* Form group and labels */
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #444;
+    font-size: 14px;
+}
+
+    .form-group label::after {
+        content: " *";
+        color: red;
+        font-weight: normal;
+    }
+
+
+/* Responsive improvement */
+@media (max-width: 600px) {
+    .form-container {
+        padding: 30px 20px;
+    }
+}
+
+#map {
+    height: 100%;
+}
+
+html,
+body {
+    height: auto;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+}
+                                                               

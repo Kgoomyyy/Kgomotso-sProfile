@@ -1,0 +1,627 @@
+﻿
+.health-resources-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    background: linear-gradient(135deg, #e6f7ff 0%, #f9f0ff 100%);
+    min-height: 100vh;
+}
+
+/* Header Section */
+.resources-header {
+    background: linear-gradient(135deg, rgba(233, 30, 99, 0.15), rgba(33, 150, 243, 0.15));
+    border-radius: 25px;
+    padding: 40px 30px;
+    margin-bottom: 30px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid rgba(233, 30, 99, 0.2);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    animation: fadeInDown 0.8s ease-out;
+}
+
+    .resources-header::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, #e91e63, #2196f3, #e91e63);
+        background-size: 200% 100%;
+        animation: shimmer 3s ease-in-out infinite;
+    }
+
+.header-icon {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #e91e63, #ad1457);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    color: white;
+    font-size: 50px;
+    box-shadow: 0 15px 40px rgba(233, 30, 99, 0.3);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.header-content h1 {
+    font-size: 2.5rem;
+    color: #004d40;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.header-content p {
+    font-size: 1.1rem;
+    color: #666;
+    margin: 0;
+}
+
+/* Quick Links Navigation */
+.quick-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-bottom: 40px;
+    animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+.quick-link-btn {
+    background: rgba(255, 255, 255, 0.95);
+    border: 2px solid rgba(233, 30, 99, 0.2);
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    text-decoration: none;
+    color: #004d40;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+    .quick-link-btn:hover {
+        background: linear-gradient(135deg, #e91e63, #ad1457);
+        color: white;
+        border-color: transparent;
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(233, 30, 99, 0.3);
+    }
+
+.link-icon {
+    font-size: 28px;
+}
+
+/* Section Containers */
+.section-container {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 25px;
+    padding: 40px 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(233, 30, 99, 0.1);
+    animation: fadeInUp 0.8s ease-out both;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+    .section-header h2 {
+        font-size: 2rem;
+        color: #004d40;
+        margin-bottom: 10px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+    }
+
+.section-icon {
+    font-size: 2.5rem;
+}
+
+.section-subtitle {
+    color: #666;
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+/* Products Grid */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.product-card {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 245, 250, 0.9));
+    border: 2px solid rgba(233, 30, 99, 0.15);
+    border-radius: 20px;
+    padding: 25px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+    .product-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 35px rgba(233, 30, 99, 0.2);
+        border-color: rgba(233, 30, 99, 0.3);
+    }
+
+.product-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: linear-gradient(135deg, #ffd93d 0%, #ffb830 100%);
+    color: #333;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.product-image {
+    font-size: 60px;
+    text-align: center;
+    margin: 20px 0;
+}
+
+.product-card h3 {
+    font-size: 1.3rem;
+    color: #004d40;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.product-description {
+    color: #666;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    min-height: 60px;
+}
+
+.product-price {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.price-label {
+    font-size: 0.85rem;
+    color: #666;
+}
+
+.price {
+    font-size: 1.8rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #e91e63 0%, #2196f3 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.product-retailers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.retailer-tag {
+    background: rgba(33, 150, 243, 0.1);
+    color: #2196f3;
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border: 1px solid rgba(33, 150, 243, 0.2);
+}
+
+.product-btn {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #e91e63, #ad1457);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: block;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(233, 30, 99, 0.3);
+}
+
+    .product-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 25px rgba(233, 30, 99, 0.5);
+        background: linear-gradient(135deg, #ad1457, #880e4f);
+        color: white;
+    }
+
+/* Health Services Grid */
+.health-services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.service-card {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(240, 248, 255, 0.9));
+    border: 2px solid rgba(33, 150, 243, 0.2);
+    border-radius: 20px;
+    padding: 30px;
+    transition: all 0.3s ease;
+}
+
+    .service-card.featured {
+        background: linear-gradient(135deg, rgba(76, 175, 80, 0.1), rgba(129, 199, 132, 0.1));
+        border: 3px solid #4caf50;
+    }
+
+    .service-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 30px rgba(33, 150, 243, 0.2);
+    }
+
+.service-icon {
+    font-size: 50px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.service-card h3 {
+    font-size: 1.4rem;
+    color: #004d40;
+    margin-bottom: 20px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.service-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 20px 0;
+}
+
+    .service-list li {
+        padding: 10px 0;
+        color: #004d40;
+        font-size: 0.95rem;
+        line-height: 1.6;
+        border-bottom: 1px solid rgba(233, 30, 99, 0.1);
+    }
+
+        .service-list li:last-child {
+            border-bottom: none;
+        }
+
+.service-price {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #4caf50 0%, #66bb6a 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 20px 0;
+}
+
+.service-note {
+    background: rgba(233, 30, 99, 0.05);
+    border-left: 4px solid #e91e63;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    color: #004d40;
+    font-weight: 600;
+    margin-top: 15px;
+}
+
+/* Hospitals Grid */
+.hospitals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 25px;
+}
+
+.hospital-card {
+    background: rgba(255, 255, 255, 0.95);
+    border: 2px solid rgba(233, 30, 99, 0.2);
+    border-radius: 20px;
+    padding: 25px;
+    transition: all 0.3s ease;
+}
+
+    .hospital-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 30px rgba(233, 30, 99, 0.2);
+        border-color: #e91e63;
+    }
+
+.hospital-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid rgba(233, 30, 99, 0.1);
+}
+
+    .hospital-header h3 {
+        font-size: 1.3rem;
+        color: #004d40;
+        margin: 0;
+        font-weight: 700;
+    }
+
+.hospital-badge {
+    background: linear-gradient(135deg, #e91e63, #ad1457);
+    color: white;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.hospital-details {
+    margin-bottom: 20px;
+}
+
+    .hospital-details p {
+        margin: 10px 0;
+        color: #004d40;
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+
+.hospital-services h4 {
+    color: #e91e63;
+    font-size: 1rem;
+    margin-bottom: 12px;
+    font-weight: 700;
+}
+
+.hospital-services ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.hospital-services li {
+    padding: 8px 0;
+    color: #004d40;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+/* Info Cards Grid */
+.info-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.info-card {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 245, 250, 0.9));
+    border: 2px solid rgba(233, 30, 99, 0.15);
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+    .info-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 30px rgba(233, 30, 99, 0.2);
+    }
+
+.info-icon {
+    font-size: 50px;
+    margin-bottom: 20px;
+}
+
+.info-card h3 {
+    font-size: 1.3rem;
+    color: #004d40;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.info-card p {
+    color: #666;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.info-highlight {
+    background: linear-gradient(135deg, #e91e63, #ad1457);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-weight: 700;
+    margin-top: 15px;
+    font-size: 1.1rem;
+}
+
+.checklist {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0 0 0;
+    text-align: left;
+}
+
+    .checklist li {
+        padding: 8px 0;
+        color: #004d40;
+        font-size: 0.9rem;
+    }
+
+/* Important Notice */
+.important-notice {
+    background: linear-gradient(135deg, rgba(76, 175, 80, 0.15), rgba(129, 199, 132, 0.15));
+    border: 3px solid #4caf50;
+    border-radius: 20px;
+    padding: 30px;
+    margin-top: 40px;
+    display: flex;
+    gap: 20px;
+    animation: fadeInUp 0.8s ease-out 0.4s both;
+}
+
+.notice-icon {
+    font-size: 50px;
+    flex-shrink: 0;
+}
+
+.notice-content h3 {
+    color: #004d40;
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.notice-content p {
+    color: #004d40;
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.notice-tip {
+    background: rgba(76, 175, 80, 0.2);
+    border-left: 4px solid #4caf50;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+/* Animations */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .health-resources-container {
+        padding: 15px;
+    }
+
+    .resources-header {
+        padding: 30px 20px;
+    }
+
+    .header-content h1 {
+        font-size: 2rem;
+    }
+
+    .header-icon {
+        width: 80px;
+        height: 80px;
+        font-size: 40px;
+    }
+
+    .quick-links {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .section-container {
+        padding: 30px 20px;
+    }
+
+    .section-header h2 {
+        font-size: 1.5rem;
+        flex-direction: column;
+    }
+
+    .products-grid,
+    .health-services-grid,
+    .hospitals-grid,
+    .info-cards-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .important-notice {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .header-content h1 {
+        font-size: 1.5rem;
+    }
+
+    .quick-links {
+        grid-template-columns: 1fr;
+    }
+
+    .section-header h2 {
+        font-size: 1.3rem;
+    }
+
+    .product-card,
+    .service-card,
+    .hospital-card,
+    .info-card {
+        padding: 20px;
+    }
+}

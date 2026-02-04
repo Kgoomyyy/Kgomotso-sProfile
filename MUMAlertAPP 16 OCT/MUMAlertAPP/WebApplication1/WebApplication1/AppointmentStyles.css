@@ -1,0 +1,323 @@
+﻿.appointment-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.calendar-section, .appointments-section {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.calendar-widget {
+    background: linear-gradient(135deg, rgba(233, 30, 99, 0.05), rgba(33, 150, 243, 0.05));
+    border-radius: 15px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid rgba(233, 30, 99, 0.2);
+}
+
+.calendar-nav {
+    background: linear-gradient(135deg, #e91e63, #ad1457);
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+    .calendar-nav:hover {
+        transform: scale(1.1);
+        box-shadow: 0 5px 15px rgba(233, 30, 99, 0.4);
+    }
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.calendar-day {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(233, 30, 99, 0.1);
+}
+
+    .calendar-day:hover {
+        background: rgba(233, 30, 99, 0.1);
+        transform: scale(1.1);
+    }
+
+    .calendar-day.selected {
+        background: linear-gradient(135deg, #e91e63, #ad1457);
+        color: white;
+        font-weight: bold;
+    }
+
+    .calendar-day.today {
+        background: linear-gradient(135deg, #2196f3, #1976d2);
+        color: white;
+        font-weight: bold;
+    }
+
+    .calendar-day.has-appointment {
+        background: linear-gradient(135deg, #4caf50, #388e3c);
+        color: white;
+        position: relative;
+    }
+
+        .calendar-day.has-appointment::after {
+            content: '•';
+            position: absolute;
+            bottom: 2px;
+            right: 4px;
+            font-size: 12px;
+        }
+
+.appointment-form {
+    background: linear-gradient(135deg, rgba(233, 30, 99, 0.05), rgba(33, 150, 243, 0.05));
+    border-radius: 15px;
+    padding: 2rem;
+    display: none;
+    animation: slideIn 0.5s ease-out;
+}
+
+    .appointment-form.active {
+        display: block;
+    }
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+    .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        color: #004d40;
+    }
+
+    .form-group input, .form-group select, .form-group textarea {
+        width: 100%;
+        padding: 1rem;
+        border: 2px solid rgba(233, 30, 99, 0.2);
+        border-radius: 10px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        background: rgba(255, 255, 255, 0.8);
+    }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #e91e63;
+            box-shadow: 0 0 10px rgba(233, 30, 99, 0.3);
+            background: white;
+        }
+
+.appointment-list {
+    max-height: 400px;
+    overflow-y: auto;
+    margin-top: 1rem;
+}
+
+.appointment-item {
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 15px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    border-left: 4px solid #e91e63;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+    .appointment-item:hover {
+        transform: translateX(5px);
+        box-shadow: 0 5px 20px rgba(233, 30, 99, 0.2);
+    }
+
+.appointment-date {
+    font-weight: bold;
+    color: #e91e63;
+    font-size: 1.1rem;
+}
+
+.appointment-time {
+    color: #2196f3;
+    font-weight: 600;
+}
+
+.appointment-purpose {
+    color: #666;
+    margin-top: 0.5rem;
+}
+
+.notification-badge {
+    background: linear-gradient(135deg, #ff5722, #d84315);
+    color: white;
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(255, 87, 34, 0.7);
+    }
+
+    70% {
+        transform: scale(1.1);
+        box-shadow: 0 0 0 10px rgba(255, 87, 34, 0);
+    }
+
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(255, 87, 34, 0);
+    }
+}
+
+.notifications-panel {
+    position: fixed;
+    top: 100px;
+    right: 20px;
+    width: 350px;
+    max-height: 500px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(20px);
+    display: none;
+    z-index: 1000;
+    overflow-y: auto;
+}
+
+    .notifications-panel.active {
+        display: block;
+        animation: slideInRight 0.3s ease-out;
+    }
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.notification-item {
+    padding: 1rem;
+    border-bottom: 1px solid rgba(233, 30, 99, 0.1);
+    transition: all 0.3s ease;
+}
+
+    .notification-item:hover {
+        background: rgba(233, 30, 99, 0.05);
+    }
+
+    .notification-item.unread {
+        background: rgba(233, 30, 99, 0.1);
+        border-left: 4px solid #e91e63;
+    }
+
+@media (max-width: 768px) {
+    .appointment-container {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .notifications-panel {
+        width: calc(100% - 40px);
+        right: 20px;
+        left: 20px;
+    }
+}
+
+/* The Modal (background) */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed; /* Stay in place */
+    z-index: 100; /* Sit on top */
+    left: 0;
+    top: 0;
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    overflow: auto; /* Enable scroll if needed */
+    background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+}
+
+/* Modal Content/Box */
+.modal-content {
+    background-color: #fefefe;
+    margin: 15% auto; /* 15% from the top and centered */
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%; /* Could be more or less, depending on screen size */
+    max-width: 500px;
+    border-radius: 8px;
+    position: relative;
+}
+
+/* The Close Button */
+.close-btn {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+    .close-btn:hover,
+    .close-btn:focus {
+        color: black;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+.modal .form-group {
+    margin-bottom: 15px;
+}

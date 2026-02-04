@@ -1,0 +1,189 @@
+﻿<%@ Master Language="C#"  AutoEventWireup="true" CodeBehind="Site1.master.cs" Inherits="WebApplication1.Site1" %>
+
+<!DOCTYPE html>
+
+<html>
+<head runat="server">
+    <title>Pregnancy Support System | MumAlert</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+    <link href="masterstylesheet.css" rel="stylesheet" />
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div class="floating-elements">
+            <i class="fas fa-heart floating-element" style="font-size: 30px;"></i>
+            <i class="fas fa-baby floating-element" style="font-size: 35px;"></i>
+            <i class="fas fa-home floating-element" style="font-size: 28px;"></i>
+            <i class="fas fa-tree floating-element" style="font-size: 32px;"></i>
+        </div>
+
+        <!-- Top Navigation Bar -->
+        <nav class="top-navbar">
+            <!-- Logo Section -->
+            <div class="logo-section">
+                <a href="Default.aspx" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h2 class="logo">MumAlert</h2>
+                        <div class="logo-subtitle">Pregnancy Support</div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button class="mobile-toggle" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <!-- Navigation Menu -->
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-item">
+                    <a href="Default.aspx" class="nav-link active">
+                        <i class="fas fa-home nav-icon"></i>
+                        <span><asp:Literal ID="litNavHome" runat="server" Text="Home" /></span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="AboutUs.aspx" class="nav-link">
+                        <i class="fas fa-info-circle nav-icon"></i>
+                        <span><asp:Literal ID="litNavAbout" runat="server" Text="About" /></span>
+                    </a>
+                </li>
+
+               <li class="nav-item">
+                    <a href="Testimonials.aspx" class="nav-link">
+                        <i class="fas fa-star nav-icon"></i>
+                        <asp:Literal ID="LitTestimonials" runat="server" Text="Testimonials" />
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="EmergencyInfo.aspx" class="nav-link">
+                        <i class="fas fa-exclamation-triangle nav-icon"></i>
+                        <asp:Literal ID="LitEmergency" runat="server" Text="Emergency" />
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="Login.aspx" class="nav-link">
+                        <i class="fas fa-sign-in-alt nav-icon"></i>
+                        <asp:Literal ID="LitLogin" runat="server" Text="Login" />
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <asp:HyperLink ID="hlRegister" NavigateURL="Register.aspx" CssClass="nav-link" runat="server">
+                        <i class="fas fa-user-plus nav-icon"></i>
+                        <span>Register</span>
+                    </asp:HyperLink>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Mobile Menu Overlay -->
+        <div class="mobile-menu-overlay" id="mobileOverlay" onclick="closeMobileMenu()"></div>
+
+        <!-- Main Content Area -->
+        <div class="main-content">
+            <main class="content-wrapper">
+                <!-- This is where child pages will inject their content -->
+                <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                </asp:ContentPlaceHolder>
+            </main>
+            
+            <!-- Enhanced Footer -->
+            <footer>
+                <div style="margin-top: 1.5rem;">
+                    &copy; 2025 MumAlert | Empowering rural mothers with technology and care
+                </div>
+                <label for="ddlLanguage" class="vh">Language</label>
+                    <asp:DropDownList ID="ddlLanguage" runat="server"
+                    CssClass="lang-select"
+                    AutoPostBack="true"
+                    OnSelectedIndexChanged="ddlLanguage_SelectedIndexChanged">
+                    <asp:ListItem Text="English" Value="en" Selected="True"></asp:ListItem>
+                    <asp:ListItem Text="isiXhosa" Value="xh"></asp:ListItem>
+                </asp:DropDownList>
+            </footer>
+        </div>
+
+        <script>
+            function toggleMobileMenu() {
+                const navMenu = document.getElementById('navMenu');
+                const overlay = document.getElementById('mobileOverlay');
+                const toggle = document.querySelector('.mobile-toggle');
+
+                navMenu.classList.toggle('active');
+                overlay.classList.toggle('active');
+
+                // Add ripple effect
+                toggle.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    toggle.style.transform = 'scale(1.1)';
+                    setTimeout(() => {
+                        toggle.style.transform = 'scale(1)';
+                    }, 100);
+                }, 100);
+            }
+
+            function closeMobileMenu() {
+                const navMenu = document.getElementById('navMenu');
+                const overlay = document.getElementById('mobileOverlay');
+                navMenu.classList.remove('active');
+                overlay.classList.remove('active');
+            }
+
+            // Enhanced click outside functionality
+            document.addEventListener('click', function (event) {
+                const navMenu = document.getElementById('navMenu');
+                const toggle = document.querySelector('.mobile-toggle');
+                const navbar = document.querySelector('.top-navbar');
+
+                if (window.innerWidth <= 768 &&
+                    !navbar.contains(event.target) &&
+                    navMenu.classList.contains('active')) {
+                    closeMobileMenu();
+                }
+            });
+
+            // Add navigation link interactions
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    // Remove active class from all links
+                    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                    // Add active class to clicked link
+                    this.classList.add('active');
+
+                    // Add click animation
+                    const icon = this.querySelector('.nav-icon');
+                    if (icon) {
+                        icon.style.transform = 'scale(1.2) rotate(15deg)';
+                        setTimeout(() => {
+                            icon.style.transform = 'scale(1) rotate(0deg)';
+                            // Redirect after animation
+                            window.location.href = this.getAttribute('href');
+                        }, 200);
+                    }
+                });
+            });
+
+            // Smooth scroll for better UX
+            document.documentElement.style.scrollBehavior = 'smooth';
+
+            // Add page load animation
+            window.addEventListener('load', function () {
+                document.body.style.opacity = '0';
+                document.body.style.transition = 'opacity 0.5s ease-in-out';
+                setTimeout(() => {
+                    document.body.style.opacity = '1';
+                }, 100);
+            });
+        </script>
+    </form>
+</body>
+</html>

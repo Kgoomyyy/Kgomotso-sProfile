@@ -1,0 +1,88 @@
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Site1.Master" AutoEventWireup="true" CodeBehind="Default.aspx.cs" Inherits="WebApplication1.WebForm1" %>
+<asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
+     <link href="masterstylesheet.css" rel="stylesheet" />
+    <link href="Welcomestylesheet.css" rel="stylesheet" />
+</asp:Content>
+<asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
+ <div class="welcome-container">
+        <h1>Welcome to MumAlert</h1>
+        <p>Made with love for every mom — from townships to the most rural village — you're not alone on this journey. 💕</p>
+
+        <div class="features">
+            <div class="feature-box">
+                <i class="fas fa-robot"></i>
+                <h3>Smart Chatbot</h3>
+                <p>Ask anything — get trusted pregnancy tips, no internet hassle.</p>
+            </div>
+            <div class="feature-box">
+                <i class="fas fa-users"></i>
+                <h3>Support Community</h3>
+                <p>Chat with other moms like you. Share joys, struggles, and love.</p>
+            </div>
+            <div class="feature-box">
+                <i class="fas fa-calendar-check"></i>
+                <h3>Reminders</h3>
+                <p>Don't miss any appointments. We’ll remind you — mama’s got this!</p>
+            </div>
+            <div class="feature-box">
+                <i class="fas fa-heartbeat"></i>
+                <h3>Emergency Help</h3>
+                <p>In labor? One click alerts helpers. No stress, we’re with you.</p>
+            </div>
+            <div class="feature-box">
+                <i class="fas fa-hands-helping"></i>
+                <h3>Adoption Care</h3>
+                <p>If you need another path — we guide you with dignity and care.</p>
+            </div>
+        </div>
+
+        <!-- 🎥 Demo Video Section -->
+        <div class="demo-section">
+            <h2>Not Sure Where to Start?</h2>
+            <p>Click below to watch a short video showing how MumAlert helps moms in every step of pregnancy — even offline!</p>
+            <button class="watch-demo-btn" onclick="playDemo()">🎥 Watch Demo</button>
+        </div>
+     <button class="voice-btn" onclick="readAloud()" style="background:#4dd0e1; color:#fff; padding:0.8rem 1.6rem; border:none; border-radius:8px; cursor:pointer; margin-top:1.5rem; font-size:1.1rem;">
+  🔊 Listen to Welcome Message
+</button>
+
+        <button class="get-started-btn" onclick="startApp()">Get Started</button>
+    </div>
+
+    <script>
+        function startApp() {
+            alert("Redirecting you to your dashboard...");
+            window.location.href = "Dashboard.aspx"; // Adjust if your dashboard is named differently
+        }
+
+    function startApp() {
+        alert("Redirecting you to your dashboard...");
+        window.location.href = "Dashboard.aspx"; // Adjust if your dashboard is named differently
+    }
+
+    function playDemo() {
+        window.location.href = "DemoVideo.aspx";
+    }
+
+    function readAloud() {
+        // Combine the key texts you want read aloud
+        const welcomeText = document.querySelector('.welcome-container h1').innerText + '. ';
+        const descText = document.querySelector('.welcome-container p').innerText + '. ';
+        // Collect all feature descriptions
+        let featuresText = '';
+        document.querySelectorAll('.feature-box').forEach(box => {
+            const title = box.querySelector('h3').innerText;
+            const desc = box.querySelector('p').innerText;
+            featuresText += `${title}: ${desc}. `;
+        });
+
+        // Full text to speak
+        const fullText = welcomeText + descText + featuresText;
+
+        // Setup SpeechSynthesis utterance
+        const utterance = new SpeechSynthesisUtterance(fullText);
+        utterance.lang = 'en-ZA';  // South African English, adjust if needed
+        speechSynthesis.speak(utterance);
+           }
+</script>
+</asp:Content>

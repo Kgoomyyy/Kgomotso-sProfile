@@ -1,0 +1,133 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="AdminDashboard.master.cs" Inherits="WebApplication1.AdminDashboard" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MumAlert Admin Dashboard</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="sidebar.css" rel="stylesheet" />
+    <asp:ContentPlaceHolder ID="head" runat="server">
+
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+         <asp:ScriptManager ID="ScriptManager1" runat="server" />
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-icon">
+                    <i class="fas fa-baby-carriage"></i>
+                </div>
+                <div class="logo-text">MumAlert Admin</div>
+            </div>
+
+            <!-- User Profile Section -->
+            <div class="user-profile">
+                <div class="status-indicator"></div>
+                <div class="profile-avatar">A</div>
+                <div class="profile-info">
+                    <h4>Admin User</h4>
+                    <p>System Administrator</p>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="quick-stats">
+                <h5>Today's Overview</h5>
+                <div class="stat-item">
+                    <span>Total Users</span>
+                    <span><asp:Label ID="lblTotalUsers" runat="server" Text="0"></asp:Label></span>
+                </div>
+                <div class="stat-item">
+                    <span>New Today</span>
+                    <span><asp:Label ID="lblNewUsersToday" runat="server" Text="0"></asp:Label></span>
+                </div>
+                <div class="stat-item">
+                    <span>Registered Users</span>
+                    <span><asp:Label ID="lblActiveUsers" runat="server" Text="0"></asp:Label></span>
+                </div>
+            </div>
+
+            <!-- Main Navigation -->
+            <div class="nav-section">
+                <div class="nav-section-title">Dashboard</div>
+                <ul class="nav-menu">
+                    <li><a href="AdminDash.aspx">
+                        <i class="fas fa-home nav-icon"></i>
+                        <span class="nav-text">Dashboard</span>
+                    </a></li>
+                </ul>
+            </div>
+
+            <!-- Management Section -->
+            <div class="nav-section">
+                <div class="nav-section-title">Management</div>
+                <ul class="nav-menu">
+                    <li><a href="UserManagement.aspx">
+                        <i class="fas fa-users nav-icon"></i>
+                        <span class="nav-text">User Management</span>
+                    </a></li>
+                     <li><a href="ManageContent.aspx">
+                        <i class="fas fa-users nav-icon"></i>
+                        <span class="nav-text">Manage Content</span>
+                    </a></li>
+                    <li><a href="ManageReports.aspx">
+                        <i class="fas fa-comments nav-icon"></i>
+                        <span class="nav-text">Community Chat</span>
+                    </a></li>
+                    <li><a href="AdminReports.aspx">
+                        <i class="fas fa-robot nav-icon"></i>
+                        <span class="nav-text">System Reports</span>
+                    </a></li>
+                </ul>
+            </div>
+
+            
+            <!-- Account Section -->
+            <div class="nav-section">
+                <div class="nav-section-title">Account</div>
+                <ul class="nav-menu">
+                    <li><a href="Default.aspx" onclick="confirmLogout()">
+                        <i class="fas fa-sign-out-alt nav-icon"></i>
+                        <span class="nav-text">Logout</span>
+                    </a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server"></asp:ContentPlaceHolder>
+        </div>
+  </form>
+<script>
+    function confirmLogout() {
+        return confirm('Are you sure you want to logout?');
+    }
+
+    function performLogout() {
+        if (confirmLogout()) {
+            // Clear session storage and local storage
+            if (typeof (Storage) !== "undefined") {
+                sessionStorage.clear();
+                localStorage.removeItem('userToken');
+                localStorage.removeItem('adminUser');
+                localStorage.removeItem('authToken');
+            }
+
+            // Clear cookies (client-side approach)
+            document.cookie.split(";").forEach(function (c) {
+                document.cookie = c.replace(/^ +/, "").replace(/=.*/, "=;expires=" + new Date().toUTCString() + ";path=/");
+            });
+
+            // Redirect to login page
+            window.location.href = 'Login.aspx';
+        }
+    }
+    </script>
+       
+</body>
+</html>
