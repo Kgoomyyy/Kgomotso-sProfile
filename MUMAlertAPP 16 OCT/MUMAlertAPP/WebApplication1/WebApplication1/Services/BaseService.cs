@@ -14,7 +14,7 @@ namespace WebApplication1.Services
 
         public BaseService()
         {
-            connStr = ConfigurationManager.ConnectionStrings["MumAlert"].ConnectionString;
+            connStr = ConfigurationManager.ConnectionStrings["MumAlertDB"].ConnectionString;
         }
 
         public SqlConnection GetConnection()
